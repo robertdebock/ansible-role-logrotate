@@ -40,7 +40,7 @@
         create: true
         create_mode: "0660"
         create_user: root
-        create_group: utmp
+        create_group: "{{ 'root' if ansible_facts['os_family'] == 'Suse' else 'utmp' }}"  # Suse has no utmp group.
         dateext: true
         dateformat: "-%Y-%m-%d"
         keep: 1
@@ -51,7 +51,7 @@
         create: true
         create_mode: "0664"
         create_user: root
-        create_group: utmp
+        create_group: "{{ 'root' if ansible_facts['os_family'] == 'Suse' else 'utmp' }}"  # Suse has no utmp group.
         minsize: 1M
         maxsize: 128M
         dateext: true
