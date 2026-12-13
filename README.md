@@ -53,7 +53,7 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
         create: true
         create_mode: "0660"
         create_user: root
-        create_group: utmp
+        create_group: "{{ 'root' if ansible_facts['os_family'] == 'Suse' else 'utmp' }}"  # Suse has no utmp group.
         dateext: true
         dateformat: "-%Y-%m-%d"
         keep: 1
@@ -64,7 +64,7 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
         create: true
         create_mode: "0664"
         create_user: root
-        create_group: utmp
+        create_group: "{{ 'root' if ansible_facts['os_family'] == 'Suse' else 'utmp' }}"  # Suse has no utmp group.
         minsize: 1M
         maxsize: 128M
         dateext: true
@@ -247,6 +247,7 @@ This role has been tested on these [container images](https://hub.docker.com/u/r
 |[Debian](https://hub.docker.com/r/robertdebock/debian)|all|
 |[Fedora](https://hub.docker.com/r/robertdebock/fedora)|all|
 |[Ubuntu](https://hub.docker.com/r/robertdebock/ubuntu)|all|
+|[opensuse](https://hub.docker.com/r/robertdebock/opensuse)|all|
 
 The minimum version of Ansible (ansible-core) required is 2.20, tests are done with the latest release of ansible-core.
 
